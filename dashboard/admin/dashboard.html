@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Admin E-Voting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../../css/admin-style.css">
+    <style>
+        .sidebar-active { transform: translateX(0); }
+        .content-shift { margin-left: 16rem; }
+        @media (max-width: 768px) {
+            .content-shift { margin-left: 0; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-blue-900 text-white transform -translate-x-full transition-transform duration-300 ease-in-out md:translate-x-0">
+        <div class="flex items-center justify-between p-4 border-b border-blue-800">
+            <div class="flex items-center space-x-3">
+                <img src="../../assets/logo-himatro.png" alt="Himatro" class="w-8 h-8">
+                <h1 class="text-xl font-bold">Admin Panel</h1>
+            </div>
+            <button id="closeSidebar" class="md:hidden">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <nav class="mt-6">
+            <a href="dashboard.html" class="nav-item flex items-center px-6 py-3 text-blue-100 hover:bg-blue-800 hover:text-white transition-colors active">
+                <i class="fas fa-tachometer-alt mr-3"></i>
+                Dashboard
+            </a>
+            <a href="candidates.html" class="nav-item flex items-center px-6 py-3 text-blue-100 hover:bg-blue-800 hover:text-white transition-colors">
+                <i class="fas fa-users mr-3"></i>
+                Kelola Kandidat
+            </a>
+            <a href="voting.html" class="nav-item flex items-center px-6 py-3 text-blue-100 hover:bg-blue-800 hover:text-white transition-colors">
+                <i class="fas fa-vote-yea mr-3"></i>
+                Monitor Voting
+            </a>
+            <a href="users.html" class="nav-item flex items-center px-6 py-3 text-blue-100 hover:bg-blue-800 hover:text-white transition-colors">
+                <i class="fas fa-user-friends mr-3"></i>
+                Kelola User
+            </a>
+            <a href="results.html" class="nav-item flex items-center px-6 py-3 text-blue-100 hover:bg-blue-800 hover:text-white transition-colors">
+                <i class="fas fa-chart-bar mr-3"></i>
+                Hasil Voting
+            </a>
+            <a href="settings.html" class="nav-item flex items-center px-6 py-3 text-blue-100 hover:bg-blue-800 hover:text-white transition-colors">
+                <i class="fas fa-cog mr-3"></i>
+                Pengaturan
+            </a>
+        </nav>
+        
+        <div class="absolute bottom-0 w-full p-4 border-t border-blue-800">
+            <button onclick="logout()" class="flex items-center w-full px-2 py-2 text-blue-100 hover:bg-blue-800 rounded transition-colors">
+                <i class="fas fa-sign-out-alt mr-3"></i>
+                Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="transition-all duration-300 md:ml-64">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center space-x-4">
+                    <button id="toggleSidebar" class="md:hidden text-gray-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h2 id="pageTitle" class="text-2xl font-semibold text-gray-800">Dashboard Overview</h2>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <button id="notificationBtn" class="flex items-center space-x-2 text-gray-600 hover:text-gray-800">
+                            <i class="fas fa-bell"></i>
+                            <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <img src="https://i.pravatar.cc/40?img=10" alt="Admin" class="w-8 h-8 rounded-full">
+                        <span class="text-gray-700 font-medium">Admin</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <main class="p-6">
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">Total Pemilih</p>
+                            <p class="text-3xl font-bold text-gray-800" id="totalVoters">1,247</p>
+                        </div>
+                        <div class="bg-blue-100 p-3 rounded-full">
+                            <i class="fas fa-users text-blue-600 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">Sudah Memilih</p>
+                            <p class="text-3xl font-bold text-green-600" id="votedCount">892</p>
+                        </div>
+                        <div class="bg-green-100 p-3 rounded-full">
+                            <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">Belum Memilih</p>
+                            <p class="text-3xl font-bold text-orange-600" id="notVotedCount">355</p>
+                        </div>
+                        <div class="bg-orange-100 p-3 rounded-full">
+                            <i class="fas fa-clock text-orange-600 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">Partisipasi</p>
+                            <p class="text-3xl font-bold text-purple-600" id="participationRate">71.5%</p>
+                        </div>
+                        <div class="bg-purple-100 p-3 rounded-full">
+                            <i class="fas fa-chart-pie text-purple-600 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts and Recent Activity -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <!-- Voting Progress Chart -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-semibold mb-4">Progress Voting Real-time</h3>
+                    <div class="space-y-4">
+                        <div class="candidate-progress">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-medium">Rizki & Ahmad</span>
+                                <span class="text-sm text-gray-500">342 suara (38.3%)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-blue-600 h-3 rounded-full" style="width: 38.3%"></div>
+                            </div>
+                        </div>
+                        <div class="candidate-progress">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-medium">Sarah & Budi</span>
+                                <span class="text-sm text-gray-500">298 suara (33.4%)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-green-600 h-3 rounded-full" style="width: 33.4%"></div>
+                            </div>
+                        </div>
+                        <div class="candidate-progress">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-medium">Dimas & Cindy</span>
+                                <span class="text-sm text-gray-500">252 suara (28.3%)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-purple-600 h-3 rounded-full" style="width: 28.3%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-semibold mb-4">Aktivitas Terbaru</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded">
+                            <i class="fas fa-vote-yea text-green-600"></i>
+                            <div>
+                                <p class="text-sm font-medium">Ahmad Rizki (11220123) telah memilih</p>
+                                <p class="text-xs text-gray-500">2 menit yang lalu</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded">
+                            <i class="fas fa-user-plus text-blue-600"></i>
+                            <div>
+                                <p class="text-sm font-medium">User baru terdaftar: Sari Dewi</p>
+                                <p class="text-xs text-gray-500">5 menit yang lalu</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded">
+                            <i class="fas fa-vote-yea text-green-600"></i>
+                            <div>
+                                <p class="text-sm font-medium">Budi Santoso (11220098) telah memilih</p>
+                                <p class="text-xs text-gray-500">8 menit yang lalu</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voting Status -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold">Status Sistem Voting</h3>
+                    <div class="flex items-center space-x-2">
+                        <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+                        <span class="text-sm text-green-600 font-medium">Aktif</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="text-center p-4 bg-blue-50 rounded-lg">
+                        <p class="text-sm text-gray-600">Waktu Mulai</p>
+                        <p class="text-lg font-semibold">08:00 WIB</p>
+                    </div>
+                    <div class="text-center p-4 bg-orange-50 rounded-lg">
+                        <p class="text-sm text-gray-600">Waktu Berakhir</p>
+                        <p class="text-lg font-semibold">17:00 WIB</p>
+                    </div>
+                    <div class="text-center p-4 bg-green-50 rounded-lg">
+                        <p class="text-sm text-gray-600">Sisa Waktu</p>
+                        <p class="text-lg font-semibold" id="remainingTime">5:23:45</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Notification button handler
+        document.getElementById('notificationBtn').addEventListener('click', function() {
+            alert('Notifikasi: 3 pesan baru');
+        });
+
+        // Logout function
+        function logout() {
+            if (confirm('Apakah Anda yakin ingin keluar?')) {
+                window.location.href = '../login.html';
+            }
+        }
+    </script>
+</body>
+</html>
